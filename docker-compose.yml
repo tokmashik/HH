@@ -1,0 +1,14 @@
+services:
+  hr-service:
+    image: registry.zveno.io/hr/hh-service:production
+    restart: always
+    environment:
+      NODE_ENV: production
+    expose:
+      - 3000
+    networks:
+      - master_nginx
+
+networks:
+  master_nginx:
+    external: true

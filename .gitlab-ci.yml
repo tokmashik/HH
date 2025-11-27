@@ -1,0 +1,52 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  PROJECT_CONFIG: "/opt/hr-service/"
+  APP_LATEST: ${CI_REGISTRY_IMAGE}:latest
+  APP_IMAGE: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
+  APP_ENV: production
+
+build:
+  stage: build
+  image: docker:25.0.5-git
+  before_script:
+    - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+  script:
+    - docker pull ${APP_LATEST} || true
+    - docker build --cache-from ${APP_LATEST} --tag ${APP_IMAGE} .
+    - docker tag ${APP_IMAGE} ${APP_LATEST}
+    - docker tag ${APP_IMAGE} ${CI_REGISTRY_IMAGE}:${APP_ENV}
+    - docker push ${APP_IMAGE}
+    - docker push ${APP_LATEST}
+    - docker push ${CI_REGISTRY_IMAGE}:${APP_ENV}
+  tags:
+    - builder
+  only:
+    refs:
+      - master
+      - /.*CI-TEST/
+
+deploy:
+  stage: deploy
+  image: docker/compose:1.29.2
+  before_script:
+    - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
+  script:
+    - mkdir -p ${PROJECT_CONFIG}
+    - cp ./docker-compose.yml ${PROJECT_CONFIG}
+    - cd ${PROJECT_CONFIG}
+    - echo "APP_ENV=${APP_ENV}" >> .env
+    - echo "PROJECT_DATA=${PROJECT_CONFIG}" >> .env
+    - echo "COMPOSE_PROJECT_NAME=${CI_PROJECT_NAME}_${APP_ENV}" >> .env
+    - echo "COMPOSE_FILE=docker-compose.yml" >> .env
+    - docker-compose pull
+    - docker-compose up -d --remove-orphans
+    - docker kill -s HUP nginx
+  tags:
+    - dutyserver
+  only:
+    refs:
+      - master
+      - /.*CI-TEST/
