@@ -11,7 +11,7 @@
 <script>
 definePageMeta({
     layout: 'login',
-    middleware: 'auth',
+    // middleware: 'auth',
 })
 </script>
 

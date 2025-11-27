@@ -6,7 +6,6 @@
       </p>
       <div class="field">
         <div class="p-input-icon-right">
-          <i class="pi pi-envelope" />
           <InputText
             id="login"
             v-model="login"
@@ -38,12 +37,12 @@
         type="submit"
         label="Войти"
         class="mt-2 login-button"
-        @click="auth()"
+        @click="auth"
       />
-      <div class="footer-logo">
-        <p>
-          Разработано в 
-        </p>
+      <div class="footer-logo mt-5">
+        <div class="footer-logo_text">
+          Разработано как pet-проект для 
+        </div>
         <a 
           href="https://cubit.su/"
           target="_blank"
@@ -53,6 +52,22 @@
             :width="70"
             :height="20"
             :file="'cubit-logo'"
+          />
+        </a>
+      </div>
+      <div class="footer-logo">
+        <div class="footer-logo_text">
+          Автор проекта
+        </div>
+        <a 
+          href="https://github.com/tokmashik"
+          target="_blank"
+        >
+          <basic-icon
+            class="ml-2 mt-1 cubit-logo"
+            :width="20"
+            :height="20"
+            :file="'github-logo'"
           />
         </a>
       </div>
@@ -67,30 +82,32 @@
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from "primevue/usetoast";
 
-const login = ref();
-const password = ref();
-const toast = useToast();
-const auth = async () => {
-  try {
-    const {data, error}  = await useFetch('/api/login', {
-      method: 'POST',
-      body: {
-        login,
-        password,
-      }
-    })
-    if (error?.value?.statusCode === 401) {
-      toast.add({ severity: 'error', summary: 'Неправильный логин или пароль', group: 'headless', life: 2000 });
-      return;
-    }
-    if (data.value.data.token) localStorage.setItem('token', data.value.data.token);
-    navigateTo('/', { external: true})
-  } catch (e) {
-    console.error(e);
-  }
-}
+const login = ref('');
+const password = ref('');
+
+const auth = () => {
+  navigateTo('/');
+};
+// const auth = async () => {
+//   try {
+//     const {data, error}  = await useFetch('/api/login', {
+//       method: 'POST',
+//       body: {
+//         login,
+//         password,
+//       }
+//     })
+//     if (error?.value?.statusCode === 401) {
+//       toast.add({ severity: 'error', summary: 'Неправильный логин или пароль', group: 'headless', life: 2000 });
+//       return;
+//     }
+//     if (data.value.data.token) localStorage.setItem('token', data.value.data.token);
+//     navigateTo('/', { external: true})
+//   } catch (e) {
+//     console.error(e);
+//   }
+// }
 
 </script>
 
@@ -142,6 +159,10 @@ const auth = async () => {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
+
+  &_text {
+    margin-bottom: 0px;
+  }
 }
 </style>
 

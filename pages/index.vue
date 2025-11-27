@@ -17,6 +17,6 @@ useHead({
   title: 'HR.HH',
 })
 definePageMeta({
-  middleware: 'auth',
+  // middleware: 'auth',
 })
 </script>
