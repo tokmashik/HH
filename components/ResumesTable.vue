@@ -40,7 +40,7 @@
 </template>
 
 <script setup>
-// import { resumes } from '@/assets/mock/resumes.js'
+import { resumes } from '@/assets/mock/resumes.js'
 import { computed } from "vue";
 
 const declination = computed(() => {
@@ -50,10 +50,10 @@ const declination = computed(() => {
   console.log(resumes.found);
   return 'сотрудник'
 })
-const resumes = ref({
-  found: 0,
-  items: [],
-});
+// const resumes = ref({
+//   found: 0,
+//   items: [],
+// });
 onMounted(async () => {
   await nextTick(async () => {
     const { data } = await useAuthFetch('/api/resumes/', {

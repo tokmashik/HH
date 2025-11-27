@@ -32,10 +32,10 @@ const connect = ref(false);
 
 const setConnection = async () => {
   try {
-    const { data: replaceData } = await useAuthFetch('/api/resumes/', {
-      method: 'GET',
-    })
-    console.log('replaceData', replaceData._rawValue);
+    // const { data: replaceData } = await useAuthFetch('/api/resumes/', {
+    //   method: 'GET',
+    // })
+    // console.log('replaceData', replaceData._rawValue);
     toast.add({ severity: 'success', summary: 'Подключение установлено', group: 'headless', life: 2000 });
   } catch (e) {
     toast.add({ severity: 'error', summary: 'При подключении возникла ошибка', group: 'headless', life: 5000 });
